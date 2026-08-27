@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mestrado Business — Início</title>
+
+    <meta name="google-site-verification" content="<meta name="google-site-verification" content="K-0e5b4ZP7zrT6B11H5-QgITx15O4SHRNx8P6-A5whw">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FD3ECJBFG0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FD3ECJBFG0');
+    </script>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+
+<header class="topo-profissional">
+    <div class="container">
+        <div class="logo-area">
+            <img src="../IMG/logo.webp" alt="Logo Mestrado Business">
+            <div class="info-marca">
+                <h1 class="marca">Mestrado Business</h1>
+                <small class="slogan">Qualidade ao seu dispor</small>
+            </div>
+        </div>
+
+        <div class="menu-mobile" onclick="toggleMenu()">☰</div>
+
+        <div class="menu-container">
+            <div class="pesquisa-box">
+                <form id="form-pesquisa" class="barra-pesquisa-form">
+                    <div class="input-grupo">
+                        <input type="text" id="pesquisa" placeholder="Pesquisar produtos...">
+                        <button type="submit" aria-label="Pesquisar">🔍</button>
+                    </div>
+                </form>
+            </div>
+
+            <nav class="links-nav">
+                <a href="index.html" class="ativo">Início</a>
+                <a href="Sobre.html">Sobre</a>
+                <a href="Galeria.html">Galeria</a>
+                <a href="Comentario.html">Comentários</a>
+                <a href="Contacto.html">Contacto</a>
+                <a href="Login.html">Iniciar Sessão</a>
+                <a href="Formulario.html" class="btn-finalizar">Finalizar Compra</a>
+            </nav>
+
+            <div class="acoes-cabecalho">
+                <button type="button" class="btn-icone-cabecalho" id="btn-modo-escuro" onclick="alternarModo()" aria-label="Alternar modo escuro">🌙</button>
+                <button type="button" class="btn-icone-cabecalho" onclick="abrirCarrinho()" aria-label="Abrir carrinho">
+                    🛒<span id="badge-carrinho" class="badge-carrinho vazio">0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="banner">
+        <div class="banner-conteudo">
+            <h1>Bem-vindo ao Mestrado Business</h1>
+            <p>Qualidade, Confiança e Rapidez.</p>
+        </div>
+    </section>
+
+    <section id="produtos-vitrine">
+        <h2 class="titulo-seccao">Nossos Produtos</h2>
+        <p id="aviso-pesquisa" class="aviso-pesquisa">Nenhum produto encontrado para a sua pesquisa.</p>
+
+        <div id="produtos-container">
+            <!-- Os produtos são gerados automaticamente a partir de JS/produtos.js -->
+        </div>
+    </section>
+</main>
+
+<section class="seccao-newsletter">
+    <div class="container-newsletter" id="bloco-newsletter">
+        <h2>Fique por dentro das Novidades</h2>
+        <p>Deixe o seu e-mail para receber os nossos artigos tecnológicos em primeira mão.</p>
+        <form class="form-newsletter" id="formularioNewsletter">
+            <input type="email" id="email-newsletter" placeholder="Introduza o seu e-mail" required>
+            <button type="submit">Subscrever</button>
+        </form>
+    </div>
+    <div id="mensagem-sucesso-news" style="display: none;">
+        Subscrição efetuada com sucesso! Obrigado por confiar na Mestrado Business. ✨
+    </div>
+</section>
+
+<footer class="rodape">
+    <div class="rodape-container">
+        <p>WhatsApp: +244 953 612 530</p>
+        <p>Email: MestradoBusiness0@gmail.com</p>
+        <p>&copy; 2026 Mestrado Business - Todos os direitos reservados.</p>
+    </div>
+</footer>
+
+<!-- Carrinho lateral -->
+<div id="overlay-carrinho" class="overlay-carrinho"></div>
+<aside id="carrinho-lateral" class="carrinho-lateral">
+    <div class="carrinho-cabecalho">
+        <h3>🛒 O seu Carrinho</h3>
+        <button type="button" class="fechar-carrinho" onclick="fecharCarrinho()" aria-label="Fechar carrinho">&times;</button>
+    </div>
+    <div id="lista-carrinho" class="lista-carrinho"></div>
+    <div class="carrinho-rodape">
+        <div class="carrinho-total"><span>Total:</span><strong id="carrinho-total-valor">0 Kz</strong></div>
+        <a href="Formulario.html" id="btn-finalizar-carrinho" class="btn-finalizar-carrinho desativado">Finalizar Compra</a>
+    </div>
+</aside>
+
+<!-- WhatsApp flutuante -->
+<div class="whatsapp-flutuante-container">
+    <button type="button" class="btn-whatsapp-gatilho" onclick="alternarJanelaWhatsapp()">💬 Fale Conosco</button>
+    <div id="janela-whatsapp" class="janela-whatsapp-suspensa">
+        <h3>Como podemos ajudar?</h3>
+        <textarea id="texto-duvida-direta" placeholder="Escreva aqui sua pergunta..."></textarea>
+        <button type="button" onclick="enviarDuvidaDireta()" class="btn-enviar-wa">Enviar para o WhatsApp</button>
+    </div>
+</div>
+
+<button id="btnTopo" title="Voltar ao topo" aria-label="Voltar ao topo">↑</button>
+
+<script src="../JS/produtos.js?v=4"></script>
+<script src="../JS/carrinho.js?v=4"></script>
+<script src="../JS/script.js?v=4"></script>
+</body>
+</html>

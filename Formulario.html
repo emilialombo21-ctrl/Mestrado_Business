@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Pedido — Mestrado Business</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FD3ECJBFG0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FD3ECJBFG0');
+    </script>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body class="pagina-modal">
+
+    <div class="janela-modal-branca">
+        <a href="index.html" class="botao-fechar">&times;</a>
+
+        <div class="cabecalho-modal">
+            <h3>Finalizar Pedido</h3>
+            <p>Confirme os produtos e preencha os seus dados para enviar o pedido para o nosso WhatsApp.</p>
+        </div>
+
+        <div id="resumo-pedido-container">
+            <!-- Preenchido via JS a partir do carrinho -->
+        </div>
+
+        <form id="meuFormulario">
+            <div class="campo-grupo">
+                <label for="nome">Nome Completo</label>
+                <input type="text" id="nome" placeholder="Ex: Emília Lombo" required>
+                <span class="mensagem-erro" id="erroNome">Por favor, indique o seu nome.</span>
+            </div>
+
+            <div class="campo-grupo">
+                <label for="email">Contacto Telefónico</label>
+                <input type="tel" id="email" placeholder="Ex: 9XXXXXXXX" required>
+                <span class="mensagem-erro" id="erroEmail">Por favor, indique um contacto válido.</span>
+            </div>
+
+            <div class="campo-grupo">
+                <label for="entrega">Local de Entrega (Província/Bairro)</label>
+                <input type="text" id="entrega" placeholder="Ex: Luanda, Maianga" required>
+            </div>
+
+            <div class="campo-grupo">
+                <label for="pagamento">Forma de Pagamento</label>
+                <select id="pagamento" required>
+                    <option value="" disabled selected>Selecione como deseja pagar...</option>
+                    <option>Multicaixa Express</option>
+                    <option>Transferência Bancária / IBAN</option>
+                    <option>No Acto da Entrega (Dinheiro Físico)</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-primario-modal verde" id="btn-confirmar-pedido">Confirmar e Enviar Pedido</button>
+        </form>
+    </div>
+
+    <script src="/JS/produtos.js"></script>
+    <script src="/JS/carrinho.js"></script>
+    <script src="/JS/script.js"></script>
+    <script>
+        function renderizarResumoPedido() {
+            var container = document.getElementById("resumo-pedido-container");
+            var carrinho = obterCarrinho();
+            var botaoConfirmar = document.getElementById("btn-confirmar-pedido");
+
+            if (carrinho.length === 0) {
+                container.innerHTML =
+                    '<div class="resumo-pedido"><p style="text-align:center;color:#627d98;">' +
+                    "O seu carrinho está vazio.<br>" +
+                    '<a href="index.html" style="color:#1a2a40;font-weight:bold;">← Voltar à loja para escolher produtos</a>' +
+                    "</p></div>";
+                botaoConfirmar.disabled = true;
+                botaoConfirmar.style.opacity = "0.5";
+                botaoConfirmar.style.cursor = "not-allowed";
+                return;
+            }
+
+            var linhas = carrinho
+                .map(function (item) {
+                    return (
+                        '<div class="linha-resumo"><span>' +
+                        item.quantidade + "x " + item.nome +
+                        "</span><span>" + formatarPreco(item.quantidade * item.preco) + "</span></div>"
+                    );
+                })
+                .join("");
+
+            container.innerHTML =
+                '<div class="resumo-pedido">' + linhas +
+                '<div class="resumo-total"><span>Total</span><span>' + formatarPreco(calcularTotalPreco()) + "</span></div>" +
+                "</div>";
+        }
+
+        renderizarResumoPedido();
+
+        document.getElementById("meuFormulario").addEventListener("submit", function (evento) {
+            evento.preventDefault();
+
+            var carrinho = obterCarrinho();
+            if (carrinho.length === 0) {
+                alert("O seu carrinho está vazio. Adicione produtos antes de finalizar o pedido.");
+                return;
+            }
+
+            var formularioValido = true;
+
+            var nome = document.getElementById("nome").value.trim();
+            var erroNome = document.getElementById("erroNome");
+            if (nome === "") {
+                erroNome.classList.add("visivel");
+                formularioValido = false;
+            } else {
+                erroNome.classList.remove("visivel");
+            }
+
+            var contacto = document.getElementById("email").value.trim();
+            var erroEmail = document.getElementById("erroEmail");
+            if (contacto === "") {
+                erroEmail.classList.add("visivel");
+                formularioValido = false;
+            } else {
+                erroEmail.classList.remove("visivel");
+            }
+
+            if (!formularioValido) return;
+
+            var localEntrega = document.getElementById("entrega").value.trim();
+            var formaPagamento = document.getElementById("pagamento").value;
+
+            var listaProdutos = carrinho
+                .map(function (item) {
+                    return "• " + item.quantidade + "x " + item.nome + " — " + formatarPreco(item.quantidade * item.preco);
+                })
+                .join("\n");
+
+            var textoMensagem =
+                "🛍️ *NOVO PEDIDO - MESTRADO BUSINESS*\n\n" +
+                "👤 *Nome do Cliente:* " + nome + "\n" +
+                "📞 *Contacto:* " + contacto + "\n" +
+                "📍 *Local de Entrega:* " + localEntrega + "\n" +
+                "💳 *Forma de Pagamento:* " + formaPagamento + "\n\n" +
+                "🧾 *Produtos:*\n" + listaProdutos + "\n\n" +
+                "💰 *Total: " + formatarPreco(calcularTotalPreco()) + "*";
+
+            var numeroEmpresa = "244953612530";
+            var linkWhatsapp = "https://api.whatsapp.com/send?phone=" + numeroEmpresa + "&text=" + encodeURIComponent(textoMensagem);
+
+            limparCarrinho();
+            window.location.href = linkWhatsapp;
+        });
+    </script>
+</body>
+</html>

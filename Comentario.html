@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comentários — Mestrado Business</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FD3ECJBFG0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FD3ECJBFG0');
+    </script>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body class="pagina-testemunhos">
+
+    <header class="topo-comentarios">
+        <a href="index.html" class="btn-voltar">← Voltar à Loja</a>
+    </header>
+
+    <section class="seccao-comentarios">
+        <h2 class="titulo-comentarios">O que dizem os nossos clientes</h2>
+
+        <form id="form-comentario" class="formulario-comentario">
+            <h3>Deixe o seu comentário</h3>
+
+            <div class="campo-grupo">
+                <label for="nome-comentario">O seu nome</label>
+                <input type="text" id="nome-comentario" placeholder="Ex: Emília Lombo" required>
+            </div>
+
+            <div class="campo-grupo">
+                <label for="cidade-comentario">Cidade</label>
+                <input type="text" id="cidade-comentario" placeholder="Ex: Luanda">
+            </div>
+
+            <div class="campo-grupo">
+                <label for="estrelas-comentario">Avaliação</label>
+                <select id="estrelas-comentario">
+                    <option value="5">★★★★★ (5 — Excelente)</option>
+                    <option value="4">★★★★☆ (4 — Muito Bom)</option>
+                    <option value="3">★★★☆☆ (3 — Bom)</option>
+                    <option value="2">★★☆☆☆ (2 — Razoável)</option>
+                    <option value="1">★☆☆☆☆ (1 — Fraco)</option>
+                </select>
+            </div>
+
+            <div class="campo-grupo">
+                <label for="texto-comentario-input">O seu comentário</label>
+                <textarea id="texto-comentario-input" placeholder="Conte-nos a sua experiência com a Mestrado Business..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-enviar-comentario">Publicar Comentário</button>
+        </form>
+
+        <div class="grade-comentarios" id="grade-comentarios">
+            <!-- Os comentários são gerados automaticamente a partir de JS/comentarios.js -->
+        </div>
+    </section>
+
+    <div class="whatsapp-flutuante-container">
+        <button type="button" class="btn-whatsapp-gatilho" onclick="alternarJanelaWhatsapp()">💬 Fale Conosco</button>
+        <div id="janela-whatsapp" class="janela-whatsapp-suspensa">
+            <h3>Como podemos ajudar?</h3>
+            <textarea id="texto-duvida-direta" placeholder="Escreva aqui sua pergunta..."></textarea>
+            <button type="button" onclick="enviarDuvidaDireta()" class="btn-enviar-wa">Enviar para o WhatsApp</button>
+        </div>
+    </div>
+
+    <button id="btnTopo" title="Voltar ao topo" aria-label="Voltar ao topo">↑</button>
+
+    <script src="../JS/comentarios.js?v=4"></script>
+    <script src="../JS/script.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto — Mestrado Business</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FD3ECJBFG0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FD3ECJBFG0');
+    </script>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+
+<header class="topo-profissional">
+    <div class="container">
+        <div class="logo-area">
+            <img src="../IMG/logo.webp" alt="Logo Mestrado Business">
+            <div class="info-marca">
+                <h1 class="marca">Mestrado Business</h1>
+                <small class="slogan">Tecnologia ao seu dispor</small>
+            </div>
+        </div>
+
+        <div class="menu-mobile" onclick="toggleMenu()">☰</div>
+
+        <div class="menu-container">
+            <div class="pesquisa-box">
+                <form id="form-pesquisa" class="barra-pesquisa-form">
+                    <div class="input-grupo">
+                        <input type="text" id="pesquisa" placeholder="Pesquisar produtos...">
+                        <button type="submit" aria-label="Pesquisar">🔍</button>
+                    </div>
+                </form>
+            </div>
+
+            <nav class="links-nav">
+                <a href="index.html">Início</a>
+                <a href="Sobre.html">Sobre</a>
+                <a href="Galeria.html">Galeria</a>
+                <a href="Comentario.html">Comentários</a>
+                <a href="Contacto.html" class="ativo">Contacto</a>
+                <a href="Login.html">Iniciar Sessão</a>
+                <a href="Formulario.html" class="btn-finalizar">Finalizar Compra</a>
+            </nav>
+
+            <div class="acoes-cabecalho">
+                <button type="button" class="btn-icone-cabecalho" id="btn-modo-escuro" onclick="alternarModo()" aria-label="Alternar modo escuro">🌙</button>
+                <button type="button" class="btn-icone-cabecalho" onclick="abrirCarrinho()" aria-label="Abrir carrinho">
+                    🛒<span id="badge-carrinho" class="badge-carrinho vazio">0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="seccao-contacto">
+        <h2 class="titulo-seccao">Fale Connosco</h2>
+        <p class="subtitulo-seccao">Estamos disponíveis para o ajudar. Escolha a forma de contacto que preferir.</p>
+
+        <div class="grade-contacto">
+            <div class="info-contacto">
+                <h3>Os nossos contactos</h3>
+                <p>📞 WhatsApp: +244 953 612 530</p>
+                <p>✉️ Email: MestradoBusiness0@gmail.com</p>
+                <p>📍 Localização: Luanda, Angola</p>
+                <p>🕒 Horário: Segunda a Sábado, 08h00 - 18h00</p>
+                <p>Também pode usar o botão "Fale Conosco" no canto do ecrã para uma resposta rápida via WhatsApp.</p>
+
+                <div class="mapa-contacto">
+                    <iframe
+                        src="https://www.google.com/maps?q=Luanda,Angola&output=embed"
+                        title="Localização Mestrado Business"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="form-contacto">
+                <h3>Envie-nos uma mensagem</h3>
+                <form id="form-contacto-mensagem">
+                    <div class="campo-grupo">
+                        <label for="nome-contacto">Nome</label>
+                        <input type="text" id="nome-contacto" placeholder="O seu nome" required>
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="telefone-contacto">Telefone</label>
+                        <input type="tel" id="telefone-contacto" placeholder="9XX XXX XXX" required>
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="mensagem-contacto">Mensagem</label>
+                        <textarea id="mensagem-contacto" placeholder="Escreva a sua mensagem..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-finalizar-carrinho">Enviar via WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="rodape">
+    <div class="rodape-container">
+        <p>WhatsApp: +244 953 612 530</p>
+        <p>Email: MestradoBusiness0@gmail.com</p>
+        <p>&copy; 2026 Mestrado Business - Todos os direitos reservados.</p>
+    </div>
+</footer>
+
+<div id="overlay-carrinho" class="overlay-carrinho"></div>
+<aside id="carrinho-lateral" class="carrinho-lateral">
+    <div class="carrinho-cabecalho">
+        <h3>🛒 O seu Carrinho</h3>
+        <button type="button" class="fechar-carrinho" onclick="fecharCarrinho()" aria-label="Fechar carrinho">&times;</button>
+    </div>
+    <div id="lista-carrinho" class="lista-carrinho"></div>
+    <div class="carrinho-rodape">
+        <div class="carrinho-total"><span>Total:</span><strong id="carrinho-total-valor">0 Kz</strong></div>
+        <a href="Formulario.html" id="btn-finalizar-carrinho" class="btn-finalizar-carrinho desativado">Finalizar Compra</a>
+    </div>
+</aside>
+
+<div class="whatsapp-flutuante-container">
+    <button type="button" class="btn-whatsapp-gatilho" onclick="alternarJanelaWhatsapp()">💬 Fale Conosco</button>
+    <div id="janela-whatsapp" class="janela-whatsapp-suspensa">
+        <h3>Como podemos ajudar?</h3>
+        <textarea id="texto-duvida-direta" placeholder="Escreva aqui sua pergunta..."></textarea>
+        <button type="button" onclick="enviarDuvidaDireta()" class="btn-enviar-wa">Enviar para o WhatsApp</button>
+    </div>
+</div>
+
+<button id="btnTopo" title="Voltar ao topo" aria-label="Voltar ao topo">↑</button>
+
+<script src="../JS/produtos.js?v=4"></script>
+<script src="../JS/carrinho.js?v=4"></script>
+<script src="../JS/script.js?v=4"></script>
+<script>
+    document.getElementById("form-contacto-mensagem").addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        var nome = document.getElementById("nome-contacto").value.trim();
+        var telefone = document.getElementById("telefone-contacto").value.trim();
+        var mensagem = document.getElementById("mensagem-contacto").value.trim();
+
+        var texto = "📩 *NOVA MENSAGEM - MESTRADO BUSINESS*\n\n" +
+            "👤 *Nome:* " + nome + "\n" +
+            "📞 *Telefone:* " + telefone + "\n" +
+            "💬 *Mensagem:* " + mensagem;
+
+        window.location.href = "https://api.whatsapp.com/send?phone=244953612530&text=" + encodeURIComponent(texto);
+    });
+</script>
+</body>
+</html>

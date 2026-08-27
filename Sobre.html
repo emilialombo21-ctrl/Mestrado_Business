@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nós — Mestrado Business</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FD3ECJBFG0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FD3ECJBFG0');
+    </script>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+
+<header class="topo-profissional">
+    <div class="container">
+        <div class="logo-area">
+            <img src="../IMG/logo.webp" alt="Logo Mestrado Business">
+            <div class="info-marca">
+                <h1 class="marca">Mestrado Business</h1>
+                <small class="slogan">Tecnologia ao seu dispor</small>
+            </div>
+        </div>
+
+        <div class="menu-mobile" onclick="toggleMenu()">☰</div>
+
+        <div class="menu-container">
+            <div class="pesquisa-box">
+                <form id="form-pesquisa" class="barra-pesquisa-form">
+                    <div class="input-grupo">
+                        <input type="text" id="pesquisa" placeholder="Pesquisar produtos...">
+                        <button type="submit" aria-label="Pesquisar">🔍</button>
+                    </div>
+                </form>
+            </div>
+
+            <nav class="links-nav">
+                <a href="index.html">Início</a>
+                <a href="Sobre.html" class="ativo">Sobre</a>
+                <a href="Galeria.html">Galeria</a>
+                <a href="Comentario.html">Comentários</a>
+                <a href="Contacto.html">Contacto</a>
+                <a href="Login.html">Iniciar Sessão</a>
+                <a href="Formulario.html" class="btn-finalizar">Finalizar Compra</a>
+            </nav>
+
+            <div class="acoes-cabecalho">
+                <button type="button" class="btn-icone-cabecalho" id="btn-modo-escuro" onclick="alternarModo()" aria-label="Alternar modo escuro">🌙</button>
+                <button type="button" class="btn-icone-cabecalho" onclick="abrirCarrinho()" aria-label="Abrir carrinho">
+                    🛒<span id="badge-carrinho" class="badge-carrinho vazio">0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <section class="seccao-historia">
+        <h2>Nossa História</h2>
+        <div class="texto-historia">
+            <p>
+                A <strong>Mestrado Business</strong> nasceu com o objetivo de aproximar a tecnologia das pessoas, oferecendo produtos modernos e serviços de qualidade de forma simples, rápida e acessível. A empresa começou como um pequeno negócio focado na venda de equipamentos eletrónicos e serviços de instalação.
+            </p>
+            <p>
+                Com o passar do tempo, a Mestrado Business expandiu os seus serviços e passou a trabalhar com vendas de telemóveis, boxs, antenas parabólicas e instalações ZAP/DSTV com manutenção técnica personalizada. Hoje, a empresa cresceu no seu segmento e consolidou-se no mercado com uma marca tecnológica focada em inovação, praticidade e profissionalismo, mantendo sempre o nosso lema: <em>"Tecnologia ao seu dispor"</em>.
+            </p>
+        </div>
+
+        <h3>Confira alguns dos projetos que já entregamos com sucesso:</h3>
+    </section>
+
+    <section class="seccao-projetos">
+        <div class="grade-projetos-sobre">
+            <div class="cartao-projeto">
+                <div class="imagem-projeto">
+                    <img src="../IMG/sobre.webp" alt="Manutenção técnica de equipamentos">
+                </div>
+                <h3>MANUTENÇÃO DE AC </h3>
+                <p>Verificação do gás Refrigerante, Limpeza dos filtros e Manutenção preventiva de Equipamentos.</p>
+            </div>
+
+            <div class="cartao-projeto">
+                <div class="imagem-projeto">
+                    <img src="../IMG/sobre (2).webp" alt="Instalação de equipamentos">
+                </div>
+                <h3>MONTAGEM DE ANTENAS PARABÓLICAS</h3>
+                <p>Montagem,Ajuste,Diagnóstico,Galibração.</p>
+            </div>
+
+         <div class="cartao-projeto">
+                <div class="imagem-projeto">
+                    <img src="../IMG/shisha.webp" alt="Outros Serviços">
+                </div>
+                <h3>SERVIÇOS DE SHISHA</h3>
+                <p>Aluguer de Shishas em Festas,Bares e Eventos,Venda de Carvão e Sabores.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="rodape">
+    <div class="rodape-container">
+        <p>WhatsApp: +244 953 612 530</p>
+        <p>Email: MestradoBusiness0@gmail.com</p>
+        <p>&copy; 2026 Mestrado Business - Todos os direitos reservados.</p>
+    </div>
+</footer>
+
+<div id="overlay-carrinho" class="overlay-carrinho"></div>
+<aside id="carrinho-lateral" class="carrinho-lateral">
+    <div class="carrinho-cabecalho">
+        <h3>🛒 O seu Carrinho</h3>
+        <button type="button" class="fechar-carrinho" onclick="fecharCarrinho()" aria-label="Fechar carrinho">&times;</button>
+    </div>
+    <div id="lista-carrinho" class="lista-carrinho"></div>
+    <div class="carrinho-rodape">
+        <div class="carrinho-total"><span>Total:</span><strong id="carrinho-total-valor">0 Kz</strong></div>
+        <a href="Formulario.html" id="btn-finalizar-carrinho" class="btn-finalizar-carrinho desativado">Finalizar Compra</a>
+    </div>
+</aside>
+
+<div class="whatsapp-flutuante-container">
+    <button type="button" class="btn-whatsapp-gatilho" onclick="alternarJanelaWhatsapp()">💬 Fale Conosco</button>
+    <div id="janela-whatsapp" class="janela-whatsapp-suspensa">
+        <h3>Como podemos ajudar?</h3>
+        <textarea id="texto-duvida-direta" placeholder="Escreva aqui sua pergunta..."></textarea>
+        <button type="button" onclick="enviarDuvidaDireta()" class="btn-enviar-wa">Enviar para o WhatsApp</button>
+    </div>
+</div>
+
+<button id="btnTopo" title="Voltar ao topo" aria-label="Voltar ao topo">↑</button>
+
+<script src="../JS/produtos.js?v=4"></script>
+<script src="../JS/carrinho.js?v=4"></script>
+<script src="../JS/script.js?v=4"></script>
+</body>
+</html>

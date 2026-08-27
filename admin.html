@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin — Mestrado Business</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FD3ECJBFG0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FD3ECJBFG0');
+    </script>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body class="pagina-admin">
+
+    <div class="painel-admin-principal">
+
+        <header class="admin-header">
+            <div class="logo-admin">
+                <h1>Mestrado <span>Business</span></h1>
+            </div>
+            <div class="admin-perfil">
+                <span class="badge-online">● Administrador Online</span>
+                <a href="index.html" class="btn-voltar-site">Voltar ao Site</a>
+                <a href="#" id="btn-sair" class="btn-sair">Sair</a>
+            </div>
+        </header>
+
+        <main class="conteudo-dashboard">
+
+            <section>
+                <div class="titulo-seccao-admin">Adicionar Novo Produto</div>
+                <div class="cartao-branco">
+                    <form id="form-novo-produto">
+                        <div class="grupo-input">
+                            <label for="nome-prod">Nome do Produto</label>
+                            <input type="text" id="nome-prod" placeholder="Ex: iPhone 15 Pro Max" required>
+                        </div>
+                        <div class="grupo-input">
+                            <label for="preco-prod">Preço (KZ)</label>
+                            <input type="number" id="preco-prod" placeholder="Ex: 850000" min="1" required>
+                        </div>
+                        <div class="grupo-input">
+                            <label for="cat-prod">Categoria</label>
+                            <select id="cat-prod">
+                                <option>Dispositivos Eletrônicos</option>
+                                <option>Serviços de Climatizção</option>
+                                <option>Serviços de Shisha</option>
+                            </select>
+                        </div>
+                        <!-- No teu formulário do painel admin -->
+<div class="grupo-input">
+    <label for="imagem-produto">Imagem do Produto:</label>
+    <input type="file" id="imagem-produto" accept="image/*">
+</div>
+
+                        <button type="submit" class="btn-adicionar">Publicar Produto</button>
+                    </form>
+                </div>
+            </section>
+
+            <section>
+                <div class="titulo-seccao-admin">Gerir Produtos no Site</div>
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Categoria</th>
+                                <th>Preço</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpo-tabela-produtos">
+                            <!-- Gerado dinamicamente via JS a partir do localStorage -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../JS/produtos.js?v=4"></script>
+    <script>
+        // ---------- Proteção da página: só entra quem tiver sessão de admin ----------
+        if (localStorage.getItem("mb_admin_logado") !== "true") {
+            window.location.href = "Login.html";
+        }
+
+        // ---------- Imagem por defeito quando o admin não indica um link ----------
+        const IMAGEM_PADRAO_PRODUTO = "../IMG/negocio.webp";
+
+        function escaparHtmlAdmin(texto) {
+            const div = document.createElement("div");
+            div.textContent = texto == null ? "" : String(texto);
+            return div.innerHTML;
+        }
+
+        function mostrarAvisoAdmin(mensagem) {
+            let aviso = document.getElementById("aviso-admin");
+            if (!aviso) {
+                aviso = document.createElement("div");
+                aviso.id = "aviso-admin";
+                aviso.style.cssText =
+                    "position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2563eb;color:#fff;padding:12px 22px;border-radius:8px;font-weight:bold;font-size:14px;z-index:99999;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:opacity .3s;";
+                document.body.appendChild(aviso);
+            }
+            aviso.textContent = mensagem;
+            aviso.style.opacity = "1";
+            clearTimeout(aviso._timeout);
+            aviso._timeout = setTimeout(() => {
+                aviso.style.opacity = "0";
+            }, 2500);
+        }
+
+        function renderizarTabelaAdmin() {
+            const corpo = document.getElementById("corpo-tabela-produtos");
+
+            try {
+                const produtos = obterProdutos();
+
+                if (produtos.length === 0) {
+                    corpo.innerHTML = '<tr><td colspan="4">Ainda não existem produtos cadastrados.</td></tr>';
+                    return;
+                }
+
+                corpo.innerHTML = produtos
+                    .map((produto) => {
+                        const precoNumerico = Number(produto.preco);
+                        const precoTexto = isNaN(precoNumerico) ? String(produto.preco || "0") : precoNumerico.toLocaleString("de-DE");
+                        return `
+                <tr>
+                    <td>${escaparHtmlAdmin(produto.nome)}</td>
+                    <td>${escaparHtmlAdmin(produto.categoria)}</td>
+                    <td>${precoTexto} Kz</td>
+                    <td><button type="button" class="btn-eliminar" data-id="${escaparHtmlAdmin(produto.id)}">Eliminar</button></td>
+                </tr>`;
+                    })
+                    .join("");
+            } catch (erro) {
+                console.error("Erro ao carregar produtos:", erro);
+                corpo.innerHTML = '<tr><td colspan="4">Ocorreu um erro ao carregar os produtos. Veja a consola (F12).</td></tr>';
+            }
+        }
+
+        // Confirmação feita no próprio botão (clicar 1ª vez pede confirmação,
+        // clicar 2ª vez em até 4 segundos elimina de facto). Evita depender de
+        // janelas confirm()/alert() do navegador, que podem ficar bloqueadas
+        // em alguns navegadores ou pré-visualizações.
+        document.getElementById("corpo-tabela-produtos").addEventListener("click", (evento) => {
+            const botao = evento.target.closest(".btn-eliminar");
+            if (!botao) return;
+
+            if (botao.dataset.confirmando !== "true") {
+                botao.dataset.confirmando = "true";
+                botao.textContent = "Confirmar?";
+                botao.style.color = "#b91c1c";
+
+                botao._timeout = setTimeout(() => {
+                    botao.dataset.confirmando = "false";
+                    botao.textContent = "Eliminar";
+                    botao.style.color = "";
+                }, 4000);
+
+                return;
+            }
+
+            try {
+                clearTimeout(botao._timeout);
+                const id = botao.dataset.id;
+                eliminarProduto(id);
+                renderizarTabelaAdmin();
+                mostrarAvisoAdmin("Produto eliminado com sucesso.");
+            } catch (erro) {
+                console.error("Erro ao eliminar produto:", erro);
+                mostrarAvisoAdmin("Ocorreu um erro ao eliminar. Veja a consola (F12) para detalhes.");
+            }
+        });
+document.getElementById("form-novo-produto").addEventListener("submit", (evento) => {
+            evento.preventDefault();
+
+            try {
+                const nome = document.getElementById("nome-prod").value.trim();
+                const preco = parseFloat(document.getElementById("preco-prod").value);
+                const categoria = document.getElementById("cat-prod").value;
+                const inputImagem = document.getElementById("imagem-produto");
+                const ficheiro = inputImagem.files[0];
+
+                if (!nome || isNaN(preco)) {
+                    mostrarAvisoAdmin("Preencha pelo menos o nome e o preço válidos do produto.");
+                    return;
+                }
+
+                const guardarComOuSemImagem = (urlImagem) => {
+                    const novoProduto = {
+                        id: gerarIdProduto(nome),
+                        nome,
+                        preco,
+                        categoria,
+                        imagem: urlImagem,
+                    };
+
+                    adicionarProduto(novoProduto);
+                    renderizarTabelaAdmin();
+                    evento.target.reset();
+                    mostrarAvisoAdmin("Produto adicionado com sucesso! Já está visível na loja.");
+                };
+
+                if (ficheiro) {
+                    const leitor = new FileReader();
+                    leitor.onload = function (e) {
+                        guardarComOuSemImagem(e.target.result);
+                    };
+                    leitor.readAsDataURL(ficheiro);
+                } else {
+                    guardarComOuSemImagem(IMAGEM_PADRAO_PRODUTO);
+                }
+
+            } catch (erro) {
+                console.error("Erro ao adicionar produto:", erro);
+                mostrarAvisoAdmin("Ocorreu um erro ao adicionar. Veja a consola (F12) para detalhes.");
+            }
+        });
+
+        document.getElementById("btn-sair").addEventListener("click", (evento) => {
+            evento.preventDefault();
+            localStorage.removeItem("mb_admin_logado");
+            window.location.href = "Login.html";
+        });
+
+        renderizarTabelaAdmin();
+    </script>
+</body>
+</html>

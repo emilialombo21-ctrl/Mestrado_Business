@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Mestrado Business</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FD3ECJBFG0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FD3ECJBFG0');
+    </script>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body class="pagina-modal">
+
+    <div class="janela-modal-branca">
+        <a href="index.html" class="botao-fechar">&times;</a>
+
+        <div class="cabecalho-modal">
+            <h3>Iniciar Sessão</h3>
+            <p>Introduza as suas credenciais para aceder à plataforma</p>
+        </div>
+
+        <form id="form-login">
+            <div class="campo-grupo">
+                <label for="email">Endereço de E-mail</label>
+                <input type="email" id="email" placeholder="exemplo@mestrado.com" required>
+            </div>
+
+            <div class="campo-grupo">
+                <label for="senha">Palavra-passe</label>
+                <input type="password" id="senha" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn-primario-modal">Entrar no Sistema</button>
+
+            <div class="rodape-modal">
+                <span>Ainda não tem conta? <a href="#" class="link-registo">Criar uma conta</a></span>
+            </div>
+        </form>
+    </div>
+
+    <script src="../JS/script.js?v=4"></script>
+    <script>
+        const EMAIL_ADMIN = "admin@mestrado.com";
+        const SENHA_ADMIN = "123";
+
+        document.getElementById("form-login").addEventListener("submit", function (evento) {
+            evento.preventDefault();
+            var emailDigitado = document.getElementById("email").value.trim();
+            var senhaDigitada = document.getElementById("senha").value;
+
+            if (emailDigitado === EMAIL_ADMIN && senhaDigitada === SENHA_ADMIN) {
+                localStorage.setItem("mb_admin_logado", "true");
+                window.location.href = "admin.html";
+            } else if (emailDigitado === EMAIL_ADMIN) {
+                alert("Palavra-passe incorreta. Tente novamente.");
+            } else {
+                alert("Acesso Negado!\n\nDe momento, a Área do Cliente está indisponível. Os clientes apenas receberão e-mails informativos quando existirem novos artigos no site.");
+            }
+        });
+    </script>
+</body>
+</html>
